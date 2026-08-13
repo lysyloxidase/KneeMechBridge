@@ -100,7 +100,7 @@ def floating_axis(e1: Array, e3: Array) -> Array:
     norm = np.linalg.norm(cross, axis=-1)
     if np.any(norm <= math.sqrt(np.finfo(float).eps)):
         raise ValueError("e1 and e3 are parallel or numerically degenerate")
-    return cross / norm[..., None]
+    return np.asarray(cross / norm[..., None], dtype=np.float64)
 
 
 def newton_euler_force(mass_kg: float, acceleration_m_s2: Array) -> Array:

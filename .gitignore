@@ -1,0 +1,55 @@
+# Python bytecode and interpreter caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and local environment variables
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Test, lint, type-check, and coverage artifacts
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Packaging artifacts. uv.lock is intentionally version-controlled.
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Generated scientific outputs. Regenerate them from the versioned scripts.
+# Small canonical regression references live under benchmarks/, not outputs/.
+/outputs/
+
+# Streamlit local state and secrets; a non-secret public config may be committed.
+.streamlit/*
+!.streamlit/config.toml
+
+# Editor and notebook metadata
+.idea/
+.vscode/
+.vs/
+*.code-workspace
+.ipynb_checkpoints/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local scratch files and logs
+.cache/
+.tmp/
+tmp/
+*.tmp
+*.log

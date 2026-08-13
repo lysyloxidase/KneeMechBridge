@@ -1,0 +1,592 @@
+{
+  "reference_schema_version": "1.0.0",
+  "generation_command": "python benchmarks/generate_reference_results.py",
+  "tolerance_policy": {
+    "metrics": {
+      "joint_force_n": {
+        "relative": 1e-09,
+        "absolute": 1e-06
+      },
+      "nominal_contact_pressure_mpa": {
+        "relative": 1e-09,
+        "absolute": 1e-09
+      },
+      "fluid_pressure_mpa": {
+        "relative": 1e-09,
+        "absolute": 1e-09
+      },
+      "nominal_solid_stress_mpa": {
+        "relative": 1e-09,
+        "absolute": 1e-09
+      },
+      "apparent_solid_strain": {
+        "relative": 1e-09,
+        "absolute": 1e-10
+      },
+      "darcy_flux_m_s": {
+        "relative": 1e-08,
+        "absolute": 1e-16
+      },
+      "membrane_tension_mn_m": {
+        "relative": 1e-09,
+        "absolute": 1e-09
+      },
+      "piezo_open_probability": {
+        "relative": 1e-09,
+        "absolute": 1e-10
+      },
+      "trpv4_open_probability": {
+        "relative": 1e-09,
+        "absolute": 1e-10
+      }
+    },
+    "rationale": "Relative tolerances accommodate insignificant platform-level floating-point differences across outputs spanning many orders of magnitude; absolute floors protect near-zero comparisons. They are far below model/input uncertainty. The seeded Monte Carlo intervals receive numerical, not sampling-error, allowance."
+  },
+  "suite": {
+    "schema_version": "1.0.0",
+    "scientific_context": "Software benchmark scenarios driven by representative cohort-mean peak instrumented total-knee-replacement (TKR) loads in five subjects from Kutzner et al. (2010), DOI 10.1016/j.jbiomech.2010.03.046. These values are not universal native-knee norms, subject-specific inputs, or clinical validation targets.",
+    "cases_source": "cases.json",
+    "common_random_numbers": true,
+    "results": [
+      {
+        "case_id": "two_leg_stance",
+        "label": "Two-leg standing",
+        "activity_reference": {
+          "body_weight_multiplier": 1.07,
+          "population": "small arthroplasty cohort",
+          "provenance": "Kutzner et al. (2010), instrumented TKR telemetry in five subjects",
+          "reference_id": "kutzner_et_al_2010",
+          "doi": "10.1016/j.jbiomech.2010.03.046",
+          "source_url": "https://doi.org/10.1016/j.jbiomech.2010.03.046",
+          "uncertainty": "group mean only; subject-level dispersion is not encoded"
+        },
+        "simulation_config": {
+          "body_mass_kg": 75.0,
+          "activity": "two_leg_stance",
+          "loading_scale": 1.0,
+          "contact_area_mm2": 1200.0,
+          "cartilage_thickness_mm": 2.2,
+          "elapsed_loading_s": 1.0,
+          "allow_heuristic_cell_transfer": false,
+          "mechanical_parameters": {
+            "cartilage_modulus_mpa": 1.05,
+            "cartilage_permeability_m4_ns": 5.05e-15,
+            "cartilage_fluid_fraction": 0.75,
+            "chondrocyte_modulus_kpa": 0.65,
+            "pcm_modulus_kpa": 45.0
+          },
+          "membrane_transfer": {
+            "cell_radius_um": 7.0,
+            "coupling_fraction": 0.001,
+            "piezo_gamma50_mn_m": 4.0,
+            "piezo_slope_mn_m": 1.0,
+            "trpv4_gamma50_mn_m": 2.5,
+            "trpv4_slope_mn_m": 1.2
+          }
+        },
+        "cell_transfer_note": "Withheld: no validated tissue-to-cell transfer is enabled.",
+        "nominal": {
+          "joint_force_n": 786.9836625,
+          "nominal_contact_pressure_mpa": 0.65581971875,
+          "fluid_pressure_mpa": 0.49132621780294833,
+          "nominal_solid_stress_mpa": 0.16449350094705167,
+          "apparent_solid_strain": 0.15666047709243017,
+          "darcy_flux_m_s": 1.1278169999567675e-06,
+          "membrane_tension_mn_m": null,
+          "piezo_open_probability": null,
+          "trpv4_open_probability": null
+        },
+        "uncertainty_interval": {
+          "seed": 20260811,
+          "sample_count": 512,
+          "quantiles": [
+            0.05,
+            0.95
+          ],
+          "interpretation": "Central 90% empirical scenario interval under independent, uncalibrated input assumptions; not a clinical confidence or credible interval.",
+          "metrics": {
+            "joint_force_n": {
+              "q05": 664.7689054837149,
+              "median": 783.6128779759127,
+              "q95": 919.2944139250822
+            },
+            "nominal_contact_pressure_mpa": {
+              "q05": 0.48767966697828163,
+              "median": 0.6606369304148187,
+              "q95": 0.8794248982354227
+            },
+            "fluid_pressure_mpa": {
+              "q05": 0.34837513529097713,
+              "median": 0.49532736850970127,
+              "q95": 0.6679466492875669
+            },
+            "nominal_solid_stress_mpa": {
+              "q05": 0.0952851565850549,
+              "median": 0.1609632096349497,
+              "q95": 0.25199686299243534
+            },
+            "apparent_solid_strain": {
+              "q05": 0.06702486980467957,
+              "median": 0.16534791359164902,
+              "q95": 0.7710374886859915
+            },
+            "darcy_flux_m_s": {
+              "q05": 2.7733894733583827e-08,
+              "median": 1.9800128330815693e-07,
+              "q95": 1.7538812702098428e-06
+            }
+          }
+        },
+        "validation_summary": {
+          "whole_joint": "anchored",
+          "tissue": "model_dependent",
+          "chondron": "not_evaluated",
+          "cell": "not_evaluated",
+          "turnover": "not_evaluated",
+          "clinical_progression": "not_evaluated"
+        },
+        "domain_warnings": [
+          "Static value; medial-lateral distribution remains subject specific.",
+          "group mean only; subject-level dispersion is not encoded",
+          "Contact pressure uses a user-specified effective area and is not a finite-element field.",
+          "Cell transfer withheld; enable it only for explicitly heuristic sensitivity exercises."
+        ]
+      },
+      {
+        "case_id": "level_walking",
+        "label": "Level walking",
+        "activity_reference": {
+          "body_weight_multiplier": 2.61,
+          "population": "small arthroplasty cohort",
+          "provenance": "Kutzner et al. (2010), instrumented TKR telemetry in five subjects",
+          "reference_id": "kutzner_et_al_2010",
+          "doi": "10.1016/j.jbiomech.2010.03.046",
+          "source_url": "https://doi.org/10.1016/j.jbiomech.2010.03.046",
+          "uncertainty": "group mean only; subject-level dispersion is not encoded"
+        },
+        "simulation_config": {
+          "body_mass_kg": 75.0,
+          "activity": "level_walking",
+          "loading_scale": 1.0,
+          "contact_area_mm2": 1200.0,
+          "cartilage_thickness_mm": 2.2,
+          "elapsed_loading_s": 1.0,
+          "allow_heuristic_cell_transfer": false,
+          "mechanical_parameters": {
+            "cartilage_modulus_mpa": 1.05,
+            "cartilage_permeability_m4_ns": 5.05e-15,
+            "cartilage_fluid_fraction": 0.75,
+            "chondrocyte_modulus_kpa": 0.65,
+            "pcm_modulus_kpa": 45.0
+          },
+          "membrane_transfer": {
+            "cell_radius_um": 7.0,
+            "coupling_fraction": 0.001,
+            "piezo_gamma50_mn_m": 4.0,
+            "piezo_slope_mn_m": 1.0,
+            "trpv4_gamma50_mn_m": 2.5,
+            "trpv4_slope_mn_m": 1.2
+          }
+        },
+        "cell_transfer_note": "Withheld: no validated tissue-to-cell transfer is enabled.",
+        "nominal": {
+          "joint_force_n": 1919.6517374999999,
+          "nominal_contact_pressure_mpa": 1.5997097812499999,
+          "fluid_pressure_mpa": 1.1984686247342944,
+          "nominal_solid_stress_mpa": 0.40124115651570547,
+          "apparent_solid_strain": 0.3821344347768623,
+          "darcy_flux_m_s": 2.751030252230993e-06,
+          "membrane_tension_mn_m": null,
+          "piezo_open_probability": null,
+          "trpv4_open_probability": null
+        },
+        "uncertainty_interval": {
+          "seed": 20260811,
+          "sample_count": 512,
+          "quantiles": [
+            0.05,
+            0.95
+          ],
+          "interpretation": "Central 90% empirical scenario interval under independent, uncalibrated input assumptions; not a clinical confidence or credible interval.",
+          "metrics": {
+            "joint_force_n": {
+              "q05": 1621.5391058995287,
+              "median": 1911.4295434739552,
+              "q95": 2242.391047050901
+            },
+            "nominal_contact_pressure_mpa": {
+              "q05": 1.1895737671152475,
+              "median": 1.6114601760585765,
+              "q95": 2.1451392377518252
+            },
+            "fluid_pressure_mpa": {
+              "q05": 0.8497748627191122,
+              "median": 1.2082284409442243,
+              "q95": 1.6292904248977096
+            },
+            "nominal_solid_stress_mpa": {
+              "q05": 0.2324245408289657,
+              "median": 0.3926298851843165,
+              "q95": 0.6146839368320152
+            },
+            "apparent_solid_strain": {
+              "q05": 0.16349057027122776,
+              "median": 0.4033252845553308,
+              "q95": 1.880754995766764
+            },
+            "darcy_flux_m_s": {
+              "q05": 6.764996752771382e-08,
+              "median": 4.829750929292425e-07,
+              "q95": 4.278158986212793e-06
+            }
+          }
+        },
+        "validation_summary": {
+          "whole_joint": "anchored",
+          "tissue": "model_dependent",
+          "chondron": "not_evaluated",
+          "cell": "not_evaluated",
+          "turnover": "not_evaluated",
+          "clinical_progression": "not_evaluated"
+        },
+        "domain_warnings": [
+          "Two stance-phase peaks; speed and individual strategy vary.",
+          "group mean only; subject-level dispersion is not encoded",
+          "Contact pressure uses a user-specified effective area and is not a finite-element field.",
+          "The linear solid-strain estimate exceeds 0.2 and is outside a small-strain domain.",
+          "Cell transfer withheld; enable it only for explicitly heuristic sensitivity exercises."
+        ]
+      },
+      {
+        "case_id": "stair_ascent",
+        "label": "Stair ascent",
+        "activity_reference": {
+          "body_weight_multiplier": 3.16,
+          "population": "small arthroplasty cohort",
+          "provenance": "Kutzner et al. (2010), instrumented TKR telemetry in five subjects",
+          "reference_id": "kutzner_et_al_2010",
+          "doi": "10.1016/j.jbiomech.2010.03.046",
+          "source_url": "https://doi.org/10.1016/j.jbiomech.2010.03.046",
+          "uncertainty": "group mean only; subject-level dispersion is not encoded"
+        },
+        "simulation_config": {
+          "body_mass_kg": 75.0,
+          "activity": "stair_ascent",
+          "loading_scale": 1.0,
+          "contact_area_mm2": 1200.0,
+          "cartilage_thickness_mm": 2.2,
+          "elapsed_loading_s": 1.0,
+          "allow_heuristic_cell_transfer": false,
+          "mechanical_parameters": {
+            "cartilage_modulus_mpa": 1.05,
+            "cartilage_permeability_m4_ns": 5.05e-15,
+            "cartilage_fluid_fraction": 0.75,
+            "chondrocyte_modulus_kpa": 0.65,
+            "pcm_modulus_kpa": 45.0
+          },
+          "membrane_transfer": {
+            "cell_radius_um": 7.0,
+            "coupling_fraction": 0.001,
+            "piezo_gamma50_mn_m": 4.0,
+            "piezo_slope_mn_m": 1.0,
+            "trpv4_gamma50_mn_m": 2.5,
+            "trpv4_slope_mn_m": 1.2
+          }
+        },
+        "cell_transfer_note": "Withheld: no validated tissue-to-cell transfer is enabled.",
+        "nominal": {
+          "joint_force_n": 2324.17605,
+          "nominal_contact_pressure_mpa": 1.936813375,
+          "fluid_pressure_mpa": 1.4510194843526325,
+          "nominal_solid_stress_mpa": 0.48579389064736755,
+          "apparent_solid_strain": 0.4626608482355881,
+          "darcy_flux_m_s": 3.3307492709003604e-06,
+          "membrane_tension_mn_m": null,
+          "piezo_open_probability": null,
+          "trpv4_open_probability": null
+        },
+        "uncertainty_interval": {
+          "seed": 20260811,
+          "sample_count": 512,
+          "quantiles": [
+            0.05,
+            0.95
+          ],
+          "interpretation": "Central 90% empirical scenario interval under independent, uncalibrated input assumptions; not a clinical confidence or credible interval.",
+          "metrics": {
+            "joint_force_n": {
+              "q05": 1963.2427489051768,
+              "median": 2314.221209723256,
+              "q95": 2714.925558881551
+            },
+            "nominal_contact_pressure_mpa": {
+              "q05": 1.4402502314498784,
+              "median": 1.951039906645633,
+              "q95": 2.5971800732933983
+            },
+            "fluid_pressure_mpa": {
+              "q05": 1.0288461939434466,
+              "median": 1.4628359668136972,
+              "q95": 1.9726274876156178
+            },
+            "nominal_solid_stress_mpa": {
+              "q05": 0.2814028923446481,
+              "median": 0.4753679835948047,
+              "q95": 0.7442150346318652
+            },
+            "apparent_solid_strain": {
+              "q05": 0.19794260615213785,
+              "median": 0.48831720275664575,
+              "q95": 2.277082676867041
+            },
+            "darcy_flux_m_s": {
+              "q05": 8.190570781133169e-08,
+              "median": 5.847514535082018e-07,
+              "q95": 5.179686741928134e-06
+            }
+          }
+        },
+        "validation_summary": {
+          "whole_joint": "anchored",
+          "tissue": "model_dependent",
+          "chondron": "not_evaluated",
+          "cell": "not_evaluated",
+          "turnover": "not_evaluated",
+          "clinical_progression": "not_evaluated"
+        },
+        "domain_warnings": [
+          "Strongly influenced by quadriceps force and co-contraction.",
+          "group mean only; subject-level dispersion is not encoded",
+          "Contact pressure uses a user-specified effective area and is not a finite-element field.",
+          "The linear solid-strain estimate exceeds 0.2 and is outside a small-strain domain.",
+          "Cell transfer withheld; enable it only for explicitly heuristic sensitivity exercises."
+        ]
+      },
+      {
+        "case_id": "stair_descent",
+        "label": "Stair descent",
+        "activity_reference": {
+          "body_weight_multiplier": 3.46,
+          "population": "small arthroplasty cohort",
+          "provenance": "Kutzner et al. (2010), instrumented TKR telemetry in five subjects",
+          "reference_id": "kutzner_et_al_2010",
+          "doi": "10.1016/j.jbiomech.2010.03.046",
+          "source_url": "https://doi.org/10.1016/j.jbiomech.2010.03.046",
+          "uncertainty": "group mean only; subject-level dispersion is not encoded"
+        },
+        "simulation_config": {
+          "body_mass_kg": 75.0,
+          "activity": "stair_descent",
+          "loading_scale": 1.0,
+          "contact_area_mm2": 1200.0,
+          "cartilage_thickness_mm": 2.2,
+          "elapsed_loading_s": 1.0,
+          "allow_heuristic_cell_transfer": false,
+          "mechanical_parameters": {
+            "cartilage_modulus_mpa": 1.05,
+            "cartilage_permeability_m4_ns": 5.05e-15,
+            "cartilage_fluid_fraction": 0.75,
+            "chondrocyte_modulus_kpa": 0.65,
+            "pcm_modulus_kpa": 45.0
+          },
+          "membrane_transfer": {
+            "cell_radius_um": 7.0,
+            "coupling_fraction": 0.001,
+            "piezo_gamma50_mn_m": 4.0,
+            "piezo_slope_mn_m": 1.0,
+            "trpv4_gamma50_mn_m": 2.5,
+            "trpv4_slope_mn_m": 1.2
+          }
+        },
+        "cell_transfer_note": "Withheld: no validated tissue-to-cell transfer is enabled.",
+        "nominal": {
+          "joint_force_n": 2544.825675,
+          "nominal_contact_pressure_mpa": 2.1206880625,
+          "fluid_pressure_mpa": 1.5887744986899077,
+          "nominal_solid_stress_mpa": 0.5319135638100925,
+          "apparent_solid_strain": 0.5065843464858023,
+          "darcy_flux_m_s": 3.6469596447200154e-06,
+          "membrane_tension_mn_m": null,
+          "piezo_open_probability": null,
+          "trpv4_open_probability": null
+        },
+        "uncertainty_interval": {
+          "seed": 20260811,
+          "sample_count": 512,
+          "quantiles": [
+            0.05,
+            0.95
+          ],
+          "interpretation": "Central 90% empirical scenario interval under independent, uncalibrated input assumptions; not a clinical confidence or credible interval.",
+          "metrics": {
+            "joint_force_n": {
+              "q05": 2149.626554180985,
+              "median": 2533.9257549501476,
+              "q95": 2972.6716562437236
+            },
+            "nominal_contact_pressure_mpa": {
+              "q05": 1.576982848359677,
+              "median": 2.1362652142385725,
+              "q95": 2.8437478017706193
+            },
+            "fluid_pressure_mpa": {
+              "q05": 1.126521465520356,
+              "median": 1.6017127991061368,
+              "q95": 2.1599022490981135
+            },
+            "nominal_solid_stress_mpa": {
+              "q05": 0.3081183568077477,
+              "median": 0.520497855455071,
+              "q95": 0.8148683607045105
+            },
+            "apparent_solid_strain": {
+              "q05": 0.2167346257235433,
+              "median": 0.5346764308664539,
+              "q95": 2.4932614120126457
+            },
+            "darcy_flux_m_s": {
+              "q05": 8.968156614785051e-08,
+              "median": 6.402658320058157e-07,
+              "q95": 5.671429154136502e-06
+            }
+          }
+        },
+        "validation_summary": {
+          "whole_joint": "anchored",
+          "tissue": "model_dependent",
+          "chondron": "not_evaluated",
+          "cell": "not_evaluated",
+          "turnover": "not_evaluated",
+          "clinical_progression": "not_evaluated"
+        },
+        "domain_warnings": [
+          "High demand; cadence, handrail use and implant geometry affect the peak.",
+          "group mean only; subject-level dispersion is not encoded",
+          "Contact pressure uses a user-specified effective area and is not a finite-element field.",
+          "The linear solid-strain estimate exceeds 0.2 and is outside a small-strain domain.",
+          "Cell transfer withheld; enable it only for explicitly heuristic sensitivity exercises."
+        ]
+      },
+      {
+        "case_id": "deep_knee_bend",
+        "label": "Deep knee bend (explicit heuristic sensitivity variant)",
+        "activity_reference": {
+          "body_weight_multiplier": 2.53,
+          "population": "small arthroplasty cohort",
+          "provenance": "Kutzner et al. (2010), instrumented TKR telemetry in five subjects",
+          "reference_id": "kutzner_et_al_2010",
+          "doi": "10.1016/j.jbiomech.2010.03.046",
+          "source_url": "https://doi.org/10.1016/j.jbiomech.2010.03.046",
+          "uncertainty": "group mean only; subject-level dispersion is not encoded"
+        },
+        "simulation_config": {
+          "body_mass_kg": 75.0,
+          "activity": "deep_knee_bend",
+          "loading_scale": 1.0,
+          "contact_area_mm2": 1200.0,
+          "cartilage_thickness_mm": 2.2,
+          "elapsed_loading_s": 1.0,
+          "allow_heuristic_cell_transfer": true,
+          "mechanical_parameters": {
+            "cartilage_modulus_mpa": 1.05,
+            "cartilage_permeability_m4_ns": 5.05e-15,
+            "cartilage_fluid_fraction": 0.75,
+            "chondrocyte_modulus_kpa": 0.65,
+            "pcm_modulus_kpa": 45.0
+          },
+          "membrane_transfer": {
+            "cell_radius_um": 7.0,
+            "coupling_fraction": 0.001,
+            "piezo_gamma50_mn_m": 4.0,
+            "piezo_slope_mn_m": 1.0,
+            "trpv4_gamma50_mn_m": 2.5,
+            "trpv4_slope_mn_m": 1.2
+          }
+        },
+        "cell_transfer_note": "Enabled only as an explicitly heuristic, uncalibrated sensitivity variant; cell and sensor outputs are illustrative and do not imply validation.",
+        "nominal": {
+          "joint_force_n": 1860.8118374999997,
+          "nominal_contact_pressure_mpa": 1.5506765312499997,
+          "fluid_pressure_mpa": 1.1617339542443543,
+          "nominal_solid_stress_mpa": 0.3889425770056454,
+          "apparent_solid_strain": 0.37042150191013845,
+          "darcy_flux_m_s": 2.6667074858790857e-06,
+          "membrane_tension_mn_m": 2.7225980390395175,
+          "piezo_open_probability": 0.21799279181442094,
+          "trpv4_open_probability": 0.5462420696863757
+        },
+        "uncertainty_interval": {
+          "seed": 20260811,
+          "sample_count": 512,
+          "quantiles": [
+            0.05,
+            0.95
+          ],
+          "interpretation": "Central 90% empirical scenario interval under independent, uncalibrated input assumptions; not a clinical confidence or credible interval.",
+          "metrics": {
+            "joint_force_n": {
+              "q05": 1571.83675782598,
+              "median": 1852.8416647467839,
+              "q95": 2173.658754420988
+            },
+            "nominal_contact_pressure_mpa": {
+              "q05": 1.1531117359393013,
+              "median": 1.562066760700459,
+              "q95": 2.079387843491233
+            },
+            "fluid_pressure_mpa": {
+              "q05": 0.8237281236319365,
+              "median": 1.1711946189995739,
+              "q95": 1.5793504885023772
+            },
+            "nominal_solid_stress_mpa": {
+              "q05": 0.22530041697213912,
+              "median": 0.38059525268824546,
+              "q95": 0.5958430498793097
+            },
+            "apparent_solid_strain": {
+              "q05": 0.1584793650521863,
+              "median": 0.39096282372604857,
+              "q95": 1.8231073330612695
+            },
+            "darcy_flux_m_s": {
+              "q05": 6.557640530464213e-08,
+              "median": 4.6817125866321203e-07,
+              "q95": 4.147027676290561e-06
+            },
+            "membrane_tension_mn_m": {
+              "q05": 1.5771029188049739,
+              "median": 2.6641667688177177,
+              "q95": 4.170901349155167
+            },
+            "piezo_open_probability": {
+              "q05": 0.08144393896517824,
+              "median": 0.20819763589349122,
+              "q95": 0.5426167823299518
+            },
+            "trpv4_open_probability": {
+              "q05": 0.3166785559893937,
+              "median": 0.5341479813505168,
+              "q95": 0.800962744480342
+            }
+          }
+        },
+        "validation_summary": {
+          "whole_joint": "anchored",
+          "tissue": "model_dependent",
+          "chondron": "uncalibrated",
+          "cell": "illustrative",
+          "turnover": "not_evaluated",
+          "clinical_progression": "not_evaluated"
+        },
+        "domain_warnings": [
+          "Flexion angle and support strategy influence contact location.",
+          "group mean only; subject-level dispersion is not encoded",
+          "Contact pressure uses a user-specified effective area and is not a finite-element field.",
+          "The linear solid-strain estimate exceeds 0.2 and is outside a small-strain domain.",
+          "Heuristic tissue-to-membrane transfer enabled: cell values are illustrative only."
+        ]
+      }
+    ]
+  }
+}

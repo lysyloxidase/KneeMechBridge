@@ -1,0 +1,9 @@
+activity,mean_peak_force_percent_bw,reference_id,source_doi,population_scope,interpretive_limitation
+stair_descent,346,kutzner_et_al_2010,10.1016/j.jbiomech.2010.03.046,"five instrumented TKR subjects; cohort mean peak; not a native-knee norm","High demand; cadence, handrail use and implant geometry affect the peak."
+stair_ascent,316,kutzner_et_al_2010,10.1016/j.jbiomech.2010.03.046,"five instrumented TKR subjects; cohort mean peak; not a native-knee norm","Strongly influenced by quadriceps force and co-contraction."
+level_walking,261,kutzner_et_al_2010,10.1016/j.jbiomech.2010.03.046,"five instrumented TKR subjects; cohort mean peak; not a native-knee norm","Two stance-phase peaks; speed and individual strategy vary."
+one_leg_stance,259,kutzner_et_al_2010,10.1016/j.jbiomech.2010.03.046,"five instrumented TKR subjects; cohort mean peak; not a native-knee norm","Balance strategy and frontal-plane moment influence load sharing."
+deep_knee_bend,253,kutzner_et_al_2010,10.1016/j.jbiomech.2010.03.046,"five instrumented TKR subjects; cohort mean peak; not a native-knee norm","Flexion angle and support strategy influence contact location."
+sit_to_stand,246,kutzner_et_al_2010,10.1016/j.jbiomech.2010.03.046,"five instrumented TKR subjects; cohort mean peak; not a native-knee norm","Seat height and forward trunk inclination change the demand."
+stand_to_sit,225,kutzner_et_al_2010,10.1016/j.jbiomech.2010.03.046,"five instrumented TKR subjects; cohort mean peak; not a native-knee norm","Eccentric control and movement speed are relevant."
+two_leg_stance,107,kutzner_et_al_2010,10.1016/j.jbiomech.2010.03.046,"five instrumented TKR subjects; cohort mean peak; not a native-knee norm","Static value; medial-lateral distribution remains subject specific."

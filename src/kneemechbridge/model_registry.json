@@ -1,0 +1,612 @@
+{
+  "schema_version": "1.0.0",
+  "scope_note": "Traceability records distinguish direct equations, reduced-order software models, empirical scenarios, heuristics, demonstrations, and deliberately withheld transitions. A source citation does not imply validation of a repository output.",
+  "models": [
+    {
+      "model_id": "grood_suntay_floating_axis",
+      "name": "Grood-Suntay floating axis",
+      "code_locations": ["kneemechbridge.equations.floating_axis"],
+      "paper_section": "Appendix A1",
+      "paper_equation": "e2 = unit(e3 cross e1)",
+      "reference_numbers": ["Grood and Suntay (1983)"],
+      "original_reference": "Grood ES, Suntay WJ. A Joint Coordinate System for the Clinical Description of Three-Dimensional Motions: Application to the Knee. Journal of Biomechanical Engineering. 1983;105(2):136-144.",
+      "references": [
+        {
+          "citation": "Grood ES, Suntay WJ (1983), A Joint Coordinate System for the Clinical Description of Three-Dimensional Motions: Application to the Knee.",
+          "doi": "10.1115/1.3138397",
+          "role": "original formulation"
+        }
+      ],
+      "units": {"e1": "dimensionless direction", "e3": "dimensionless direction", "e2": "dimensionless unit direction"},
+      "inputs": ["e1", "e3"],
+      "outputs": ["floating_axis"],
+      "assumptions": ["axes are expressed in one frame", "input axes are non-zero and non-parallel"],
+      "validity_domain": ["finite three-component vectors", "near-parallel axes are numerically undefined"],
+      "validation_anchor": "analytic vector identities and the primary joint-coordinate construction",
+      "evidence_level": "primary mathematical formulation",
+      "implementation_status": "implemented and analytically tested",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "newton_euler_balance",
+      "name": "Newton-Euler rigid-body balance",
+      "code_locations": ["kneemechbridge.equations.newton_euler_force", "kneemechbridge.equations.newton_euler_moment"],
+      "paper_section": "Appendix A2",
+      "paper_equation": "sum(F) = m a_cm; sum(M_cm) = I alpha + omega cross (I omega)",
+      "reference_numbers": ["manuscript Appendix A2"],
+      "original_reference": "Classical Newton-Euler mechanics; the registry does not assert one modern DOI as its origin.",
+      "references": [],
+      "units": {"mass": "kg", "acceleration": "m/s^2", "inertia": "kg m^2", "force": "N", "moment": "N m"},
+      "inputs": ["mass_kg", "acceleration_m_s2", "inertia", "alpha", "omega"],
+      "outputs": ["resultant_force_n", "resultant_moment_nm"],
+      "assumptions": ["rigid segment", "inertia and angular vectors share one coordinate frame", "moment is taken about the centre of mass"],
+      "validity_domain": ["symmetric positive-definite inertia", "finite three-dimensional vectors"],
+      "validation_anchor": "closed-form force and gyroscopic-moment identities",
+      "evidence_level": "classical mechanics relation",
+      "implementation_status": "implemented as equation utilities, not a full inverse-dynamics workflow",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "lagrange_generalized_loads",
+      "name": "Lagrange generalized-load relation",
+      "code_locations": ["kneemechbridge.equations.generalized_loads"],
+      "paper_section": "Section 2.2 and Appendix A3",
+      "paper_equation": "tau = M(q) qddot + C(q,qdot) qdot + G(q)",
+      "reference_numbers": ["manuscript Appendix A3"],
+      "original_reference": "Classical Lagrangian mechanics; the executable relation follows the schematic equation in the associated review.",
+      "references": [],
+      "units": {"M": "coordinate dependent", "qdot": "coordinate/s", "qddot": "coordinate/s^2", "tau": "generalized load"},
+      "inputs": ["M", "qddot", "C", "qdot", "G"],
+      "outputs": ["generalized_loads"],
+      "assumptions": ["caller supplies a consistent coordinate-specific mass, Coriolis, and gravity model"],
+      "validity_domain": ["square symmetric positive-definite mass matrix", "compatible finite matrix and vector batches"],
+      "validation_anchor": "matrix-vector identities",
+      "evidence_level": "classical mechanics relation",
+      "implementation_status": "implemented algebraic relation only",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "static_muscle_optimization",
+      "name": "Static muscle recruitment optimisation",
+      "code_locations": ["kneemechbridge.equations.static_muscle_optimization"],
+      "paper_section": "Appendix A4",
+      "paper_equation": "min sum(a_i^p), subject to sum(r_i Fmax_i a_i) = M_net and 0 <= a_i <= 1",
+      "reference_numbers": ["manuscript Appendix A4"],
+      "original_reference": "Crowninshield RD, Brand RA. A physiologically based criterion of muscle force prediction in locomotion. Journal of Biomechanics. 1981;14(11):793-801. The repository uses a simplified activation-form adaptation.",
+      "references": [
+        {
+          "citation": "Crowninshield RD, Brand RA (1981), A physiologically based criterion of muscle force prediction in locomotion.",
+          "doi": "10.1016/0021-9290(81)90035-X",
+          "role": "seminal muscle-recruitment objective; repository equation is a simplified adaptation"
+        }
+      ],
+      "units": {"moment_arm": "m", "maximum_force": "N", "target_moment": "N m", "activation": "fraction"},
+      "inputs": ["moment_arms_m", "max_forces_n", "target_moment_nm", "exponent"],
+      "outputs": ["muscle_activations"],
+      "assumptions": ["static moment equilibrium", "bounded independent activations", "chosen activation-power objective"],
+      "validity_domain": ["feasible target moment", "positive maximum forces", "exponent greater than one"],
+      "validation_anchor": "analytic two-muscle and feasibility cases",
+      "evidence_level": "schematic review equation",
+      "implementation_status": "implemented simplified optimisation",
+      "implementation_maturity": "reduced_order"
+    },
+    {
+      "model_id": "hill_muscle_actuator",
+      "name": "Hill-type muscle actuator snapshot",
+      "code_locations": ["kneemechbridge.equations.hill_muscle_force"],
+      "paper_section": "Appendix A5",
+      "paper_equation": "F = Fmax (a f_l f_v + f_passive) cos(alpha)",
+      "reference_numbers": ["manuscript Appendix A5"],
+      "original_reference": "Hill AV. The heat of shortening and the dynamic constants of muscle. Proceedings of the Royal Society B. 1938;126:136-195.",
+      "references": [
+        {
+          "citation": "Hill AV (1938), The heat of shortening and the dynamic constants of muscle.",
+          "doi": "10.1098/rspb.1938.0050",
+          "role": "historical force-velocity basis"
+        },
+        {
+          "citation": "Zajac FE (1989), Muscle and tendon: properties, models, scaling, and application to biomechanics and motor control.",
+          "doi": null,
+          "role": "normalized Hill-type musculotendon model context"
+        }
+      ],
+      "units": {"Fmax": "N", "activation_and_force_factors": "dimensionless", "pennation": "rad", "force": "N"},
+      "inputs": ["fmax_n", "activation", "force_length", "force_velocity", "passive_force", "pennation_rad"],
+      "outputs": ["muscle_force_n"],
+      "assumptions": ["normalized multiplicative force factors", "algebraic tendon-directed force snapshot"],
+      "validity_domain": ["activation in [0,1]", "non-negative normalized force factors", "pennation in [0,pi/2]"],
+      "validation_anchor": "algebraic limiting and scaling cases",
+      "evidence_level": "historical model family plus schematic review equation",
+      "implementation_status": "implemented without activation, fibre, tendon, or fatigue dynamics",
+      "implementation_maturity": "reduced_order"
+    },
+    {
+      "model_id": "hertz_contact",
+      "name": "Hertz spherical elastic contact",
+      "code_locations": ["kneemechbridge.equations.hertz_contact_radius", "kneemechbridge.equations.hertz_peak_pressure"],
+      "paper_section": "Appendix A6",
+      "paper_equation": "a^3 = 3 F R / (4 E*); p0 = 3 F / (2 pi a^2)",
+      "reference_numbers": ["Hertz (1882)"],
+      "original_reference": "Hertz H. Ueber die Beruehrung fester elastischer Koerper. Journal fuer die reine und angewandte Mathematik. 1882;92:156-171.",
+      "references": [
+        {
+          "citation": "Hertz H (1882), Ueber die Beruehrung fester elastischer Koerper.",
+          "doi": "10.1515/crll.1882.92.156",
+          "role": "original elastic-contact formulation"
+        }
+      ],
+      "units": {"force": "N", "effective_radius": "m", "effective_modulus": "Pa", "contact_radius": "m", "peak_pressure": "Pa"},
+      "inputs": ["force_n", "effective_radius_m", "effective_modulus_pa"],
+      "outputs": ["hertz_contact_radius_m", "hertz_peak_pressure_pa"],
+      "assumptions": ["locally spherical elastic half-spaces", "frictionless", "non-adhesive", "compressive small-strain contact"],
+      "validity_domain": ["non-negative force", "positive effective radius and modulus", "not biphasic cartilage contact"],
+      "validation_anchor": "closed-form Hertz identities",
+      "evidence_level": "primary mathematical formulation",
+      "implementation_status": "implemented reference relation",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "darcy_flow",
+      "name": "Darcy hydraulic flux",
+      "code_locations": ["kneemechbridge.equations.darcy_flux"],
+      "paper_section": "Section 3.1",
+      "paper_equation": "q = -k grad(p)",
+      "reference_numbers": ["Darcy (1856)", "main-text Eq. 2"],
+      "original_reference": "Darcy H. Les fontaines publiques de la ville de Dijon. Paris: Dalmont; 1856.",
+      "references": [
+        {
+          "citation": "Darcy H (1856), Les fontaines publiques de la ville de Dijon.",
+          "doi": null,
+          "role": "original porous-flow relation"
+        },
+        {
+          "citation": "Mow VC et al. (1980), Biphasic Creep and Stress Relaxation of Articular Cartilage in Compression: Theory and Experiments.",
+          "doi": "10.1115/1.3138202",
+          "role": "cartilage hydraulic-permeability convention and biphasic context"
+        }
+      ],
+      "units": {"hydraulic_permeability": "m^4/(N s)", "pressure_gradient": "Pa/m", "flux": "m/s"},
+      "inputs": ["permeability_m4_ns", "pressure_gradient_pa_m"],
+      "outputs": ["darcy_flux_m_s"],
+      "assumptions": ["continuum hydraulic permeability already incorporates viscosity", "pressure gradient is supplied by the caller or parent model"],
+      "validity_domain": ["non-negative finite hydraulic permeability", "not intrinsic permeability in m^2"],
+      "validation_anchor": "sign, unit, and vector-scaling identities",
+      "evidence_level": "primary physical relation",
+      "implementation_status": "implemented constitutive flux relation",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "biphasic_consolidation_scale",
+      "name": "Biphasic cartilage consolidation time scale",
+      "code_locations": ["kneemechbridge.equations.consolidation_time_s"],
+      "paper_section": "Section 3.1",
+      "paper_equation": "t_c approximately h^2 / (H_A k)",
+      "reference_numbers": ["Mow et al. (1980)"],
+      "original_reference": "Mow VC, Kuei SC, Lai WM, Armstrong CG. Biphasic Creep and Stress Relaxation of Articular Cartilage in Compression: Theory and Experiments. Journal of Biomechanical Engineering. 1980;102(1):73-84.",
+      "references": [
+        {
+          "citation": "Mow VC, Kuei SC, Lai WM, Armstrong CG (1980), Biphasic Creep and Stress Relaxation of Articular Cartilage in Compression: Theory and Experiments.",
+          "doi": "10.1115/1.3138202",
+          "role": "primary biphasic cartilage theory and experiment"
+        }
+      ],
+      "units": {"thickness": "m", "aggregate_modulus": "Pa", "hydraulic_permeability": "m^4/(N s)", "time": "s"},
+      "inputs": ["thickness_m", "aggregate_modulus_pa", "permeability_m4_ns"],
+      "outputs": ["consolidation_time_s"],
+      "assumptions": ["single characteristic length and aggregate modulus", "geometry and boundary-condition factor omitted"],
+      "validity_domain": ["positive finite inputs", "scaling estimate rather than an exact consolidation solution"],
+      "validation_anchor": "dimensional and monotonic scaling checks",
+      "evidence_level": "primary biphasic framework; repository uses a reduced scaling",
+      "implementation_status": "implemented characteristic scale",
+      "implementation_maturity": "reduced_order"
+    },
+    {
+      "model_id": "quasi_linear_viscoelasticity",
+      "name": "Quasi-linear viscoelastic hereditary integral",
+      "code_locations": ["kneemechbridge.equations.qlv_stress"],
+      "paper_section": "Appendix A8",
+      "paper_equation": "sigma(t) = integral_0^t g(t-s) (d sigma_e / d epsilon) epsilon_dot(s) ds",
+      "reference_numbers": ["Fung (1972)", "manuscript Appendix A8"],
+      "original_reference": "Fung YC. Stress-Strain-History Relations of Soft Tissues in Simple Elongation. In: Biomechanics: Its Foundations and Objectives. 1972:181-208.",
+      "references": [
+        {
+          "citation": "Fung YC (1972), Stress-Strain-History Relations of Soft Tissues in Simple Elongation.",
+          "doi": null,
+          "role": "canonical QLV formulation"
+        }
+      ],
+      "units": {"time": "s", "strain_rate": "1/s", "elastic_tangent": "Pa", "reduced_relaxation": "dimensionless", "stress": "Pa"},
+      "inputs": ["time_s", "strain_rate", "d_sigma_e_d_epsilon", "relaxation"],
+      "outputs": ["qlv_stress_pa"],
+      "assumptions": ["one-dimensional separable QLV history", "zero prehistory at the first sample", "dimensionless reduced relaxation satisfies g(0)=1"],
+      "validity_domain": ["strictly increasing sample times", "composite trapezoidal quadrature", "not valid with an unnormalised relaxation modulus callback"],
+      "validation_anchor": "constant-kernel analytic convolution and nonuniform-grid tests",
+      "evidence_level": "canonical constitutive formulation",
+      "implementation_status": "implemented numerical hereditary integral",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "goh_hyperelastic_energy",
+      "name": "Two-family dispersed-fibre GOH/HGO-type isochoric energy",
+      "code_locations": ["kneemechbridge.equations.hgo_strain_energy"],
+      "paper_section": "Appendix A9",
+      "paper_equation": "isochoric matrix energy plus two tension-only exponential fibre families with dispersion kappa",
+      "reference_numbers": ["Holzapfel et al. (2000)", "Gasser et al. (2006)"],
+      "original_reference": "Gasser TC, Ogden RW, Holzapfel GA. Hyperelastic modelling of arterial layers with distributed collagen fibre orientations. Journal of the Royal Society Interface. 2006;3:15-35.",
+      "references": [
+        {
+          "citation": "Gasser TC, Ogden RW, Holzapfel GA (2006), Hyperelastic modelling of arterial layers with distributed collagen fibre orientations.",
+          "doi": "10.1098/rsif.2005.0073",
+          "role": "exact dispersed-fibre kappa formulation"
+        },
+        {
+          "citation": "Holzapfel GA, Gasser TC, Ogden RW (2000), A new constitutive framework for arterial wall mechanics and a comparative study of material models.",
+          "doi": "10.1023/A:1010835316564",
+          "role": "historical non-dispersed HGO foundation"
+        }
+      ],
+      "units": {"I1_bar_and_I4_bar": "dimensionless", "mu_and_k1": "Pa", "k2_and_kappa": "dimensionless", "energy_density": "Pa"},
+      "inputs": ["I1_bar", "I4_bars", "mu_pa", "k1_pa", "k2", "kappa"],
+      "outputs": ["isochoric_strain_energy_pa"],
+      "assumptions": ["two equivalent fibre families", "isochoric barred invariants", "tension-only fibre response"],
+      "validity_domain": ["orientation-preserving deformation", "kappa in [0,1/3]", "no volumetric energy term"],
+      "validation_anchor": "reference-state, compression, endpoint, and hand-calculated tests",
+      "evidence_level": "primary constitutive formulations",
+      "implementation_status": "implemented distortional energy only",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "bone_mechanostat",
+      "name": "Strain-energy-density bone adaptation law",
+      "code_locations": ["kneemechbridge.equations.bone_density_rate"],
+      "paper_section": "Appendix A10",
+      "paper_equation": "d rho/dt = B(U/rho - k) outside a lazy zone; U = sigma:epsilon/2",
+      "reference_numbers": ["manuscript Appendix A10"],
+      "original_reference": "The repository equation is a schematic synthesis of strain-energy-density mechanostat concepts; it is not a verbatim calibrated law from one paper.",
+      "references": [
+        {
+          "citation": "Carter DR (1984), Mechanical loading histories and cortical bone remodeling.",
+          "doi": "10.1007/BF02406129",
+          "role": "broad mechanostat and loading-history context"
+        },
+        {
+          "citation": "Huiskes R et al. (1987), Adaptive bone-remodeling theory applied to prosthetic-design analysis.",
+          "doi": "10.1016/0021-9290(87)90030-3",
+          "role": "strain-energy-density adaptation context"
+        },
+        {
+          "citation": "Weinans H, Huiskes R, Grootenboer HJ (1992), The behavior of adaptive bone-remodeling simulation models.",
+          "doi": "10.1016/0021-9290(92)90056-7",
+          "role": "specific U/rho remodeling stimulus context"
+        }
+      ],
+      "units": {"stress": "Pa", "strain": "dimensionless", "energy_density": "Pa", "density_and_rate": "caller-defined consistent units"},
+      "inputs": ["density", "stress_pa", "strain", "B", "homeostatic_target", "lazy_zone"],
+      "outputs": ["bone_density_rate"],
+      "assumptions": ["full tensor contraction or caller-consistent Voigt convention", "scalar homeostatic target and lazy zone"],
+      "validity_domain": ["positive density", "non-negative strain energy and calibration factors", "not a calibrated remodelling simulation"],
+      "validation_anchor": "explicit tensor-contraction and sign tests",
+      "evidence_level": "schematic review equation",
+      "implementation_status": "implemented algebraic rate law without calibration",
+      "implementation_maturity": "reduced_order"
+    },
+    {
+      "model_id": "micropipette_aspiration",
+      "name": "Micropipette aspiration half-space modulus",
+      "code_locations": ["kneemechbridge.equations.micropipette_modulus"],
+      "paper_section": "Appendix A11",
+      "paper_equation": "E = (3 phi / 2 pi) DeltaP a / L",
+      "reference_numbers": ["Theret et al. (1988)"],
+      "original_reference": "Theret DP, Levesque MJ, Sato M, Nerem RM, Wheeler LT. The Application of a Homogeneous Half-Space Model in the Analysis of Endothelial Cell Micropipette Measurements. Journal of Biomechanical Engineering. 1988;110(3):190-199.",
+      "references": [
+        {
+          "citation": "Theret DP et al. (1988), The Application of a Homogeneous Half-Space Model in the Analysis of Endothelial Cell Micropipette Measurements.",
+          "doi": "10.1115/1.3108430",
+          "role": "primary half-space aspiration relation"
+        }
+      ],
+      "units": {"pressure": "Pa", "aspirated_length": "m", "pipette_radius": "m", "wall_factor": "dimensionless", "modulus": "Pa"},
+      "inputs": ["delta_pressure_pa", "aspirated_length_m", "pipette_radius_m", "phi"],
+      "outputs": ["micropipette_modulus_pa"],
+      "assumptions": ["homogeneous isotropic incompressible linear-elastic half-space", "prescribed wall factor"],
+      "validity_domain": ["positive geometric lengths and wall factor", "non-negative suction-pressure magnitude", "no viscoelastic or finite-geometry correction"],
+      "validation_anchor": "prefactor and proportionality tests",
+      "evidence_level": "primary experimental-analysis relation",
+      "implementation_status": "implemented direct relation",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "standard_linear_solid",
+      "name": "Standard-linear-solid relaxation",
+      "code_locations": ["kneemechbridge.equations.standard_linear_solid_relaxation"],
+      "paper_section": "Appendix A12",
+      "paper_equation": "G(t) = G_inf + (G_0 - G_inf) exp(-t/tau)",
+      "reference_numbers": ["manuscript Appendix A12"],
+      "original_reference": "Classical Zener/Poynting-Thomson standard-linear-solid rheology; the exponential is a generic relation rather than a tissue-specific calibration.",
+      "references": [
+        {
+          "citation": "Zener C (1948), Elasticity and Anelasticity of Metals.",
+          "doi": null,
+          "role": "historical standard-linear-solid reference"
+        }
+      ],
+      "units": {"time_and_tau": "s", "G0_and_Ginf": "Pa", "relaxation_modulus": "Pa"},
+      "inputs": ["time_s", "G0_pa", "Ginf_pa", "tau_s"],
+      "outputs": ["relaxation_modulus_pa"],
+      "assumptions": ["linear viscoelastic single-exponential relaxation"],
+      "validity_domain": ["time non-negative", "tau positive", "0 <= G_inf <= G_0", "must be divided by G_0 before use as a QLV reduced kernel"],
+      "validation_anchor": "initial, asymptotic, and one-time-constant identities",
+      "evidence_level": "classical rheological relation",
+      "implementation_status": "implemented direct relation",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "elastic_indentation",
+      "name": "Conical Sneddon and spherical Hertz indentation",
+      "code_locations": ["kneemechbridge.equations.conical_indentation_force", "kneemechbridge.equations.spherical_indentation_force"],
+      "paper_section": "Appendix A13",
+      "paper_equation": "conical F proportional to E* tan(alpha) delta^2; spherical F = 4 E* sqrt(R) delta^(3/2) / 3",
+      "reference_numbers": ["Sneddon (1965)", "Hertz (1882)"],
+      "original_reference": "Sneddon IN. The relation between load and penetration in the axisymmetric Boussinesq problem for a punch of arbitrary profile. International Journal of Engineering Science. 1965;3(1):47-57.",
+      "references": [
+        {
+          "citation": "Sneddon IN (1965), The relation between load and penetration in the axisymmetric Boussinesq problem for a punch of arbitrary profile.",
+          "doi": "10.1016/0020-7225(65)90019-4",
+          "role": "conical indentation formulation"
+        },
+        {
+          "citation": "Hertz H (1882), Ueber die Beruehrung fester elastischer Koerper.",
+          "doi": "10.1515/crll.1882.92.156",
+          "role": "spherical elastic contact basis"
+        }
+      ],
+      "units": {"elastic_modulus": "Pa", "indentation_and_radius": "m", "cone_angle": "rad", "force": "N"},
+      "inputs": ["E_pa", "nu", "half_angle_rad_or_radius_m", "indentation_m"],
+      "outputs": ["conical_indentation_force_n", "spherical_indentation_force_n"],
+      "assumptions": ["rigid indenter", "homogeneous isotropic linear-elastic half-space", "frictionless non-adhesive contact"],
+      "validity_domain": ["small strain", "sphere indentation small relative to radius", "finite-thickness and layered effects omitted"],
+      "validation_anchor": "exact depth-scaling and zero-indentation tests",
+      "evidence_level": "primary mathematical formulations",
+      "implementation_status": "implemented ideal half-space relations",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "finite_growth_kinematics",
+      "name": "Multiplicative finite-growth decomposition",
+      "code_locations": ["kneemechbridge.equations.finite_growth_decomposition"],
+      "paper_section": "Appendix A14",
+      "paper_equation": "F = F_e F_g",
+      "reference_numbers": ["Rodriguez et al. (1994)"],
+      "original_reference": "Rodriguez EK, Hoger A, McCulloch AD. Stress-dependent finite growth in soft elastic tissues. Journal of Biomechanics. 1994;27(4):455-467.",
+      "references": [
+        {
+          "citation": "Rodriguez EK, Hoger A, McCulloch AD (1994), Stress-dependent finite growth in soft elastic tissues.",
+          "doi": "10.1016/0021-9290(94)90021-3",
+          "role": "finite-growth kinematic framework"
+        }
+      ],
+      "units": {"deformation_gradients": "dimensionless"},
+      "inputs": ["F_elastic", "F_growth"],
+      "outputs": ["total_deformation_gradient"],
+      "assumptions": ["multiplication order F_e F_g", "square orientation-preserving deformation gradients"],
+      "validity_domain": ["positive determinants", "no growth evolution law or constitutive calibration is supplied"],
+      "validation_anchor": "noncommuting matrix order and determinant identities",
+      "evidence_level": "primary kinematic formulation",
+      "implementation_status": "implemented kinematic decomposition only",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "mechanosensitive_channel_logistic",
+      "name": "Generic mechanosensitive-channel recruitment",
+      "code_locations": ["kneemechbridge.equations.channel_open_probability"],
+      "paper_section": "Section 5.1",
+      "paper_equation": "P_open = 1 / (1 + exp(-(gamma-gamma50)/s))",
+      "reference_numbers": ["main-text Eq. 3"],
+      "original_reference": "Generic two-state logistic relation as presented in the associated review; it is not attributed here to a channel-specific calibration study.",
+      "references": [
+        {
+          "citation": "Markin VS, Martinac B (1991), Mechanosensitive ion channels as reporters of bilayer expansion: a theoretical model.",
+          "doi": "10.1016/S0006-3495(91)82147-6",
+          "role": "conceptual energetic antecedent using bacterial channels; not human PIEZO/TRPV4 validation"
+        },
+        {
+          "citation": "Sukharev SI et al. (1999), Energetic and Spatial Parameters for Gating of the Bacterial Large Conductance Mechanosensitive Channel, MscL.",
+          "doi": "10.1085/jgp.113.4.525",
+          "role": "conceptual gating antecedent for bacterial MscL; not a source of repository thresholds"
+        }
+      ],
+      "units": {"membrane_tension_gamma_gamma50_slope": "N/m", "open_probability": "fraction"},
+      "inputs": ["membrane_tension_n_m", "gamma50_n_m", "slope_n_m"],
+      "outputs": ["channel_open_probability", "piezo_open_probability", "trpv4_open_probability"],
+      "assumptions": ["phenomenological independent two-state recruitment", "positive shared-unit slope"],
+      "validity_domain": ["non-negative membrane-tension magnitude", "not a universal PIEZO or TRPV4 threshold", "no tissue-strain calibration"],
+      "validation_anchor": "logistic midpoint, symmetry, monotonicity, and saturation identities",
+      "evidence_level": "generic phenomenological equation",
+      "implementation_status": "implemented equation; channel-specific defaults are illustrative",
+      "implementation_maturity": "direct_equation"
+    },
+    {
+      "model_id": "activity_tkr_loading",
+      "name": "Representative instrumented-TKR activity loading",
+      "code_locations": ["kneemechbridge.activities.ACTIVITY_LOADS", "data/activity_loads.csv"],
+      "paper_section": "Table 1",
+      "paper_equation": "F = body mass times g times cohort mean peak body-weight multiplier times scenario loading scale",
+      "reference_numbers": ["Kutzner et al. (2010)", "manuscript Table 1"],
+      "original_reference": "Kutzner I, Heinlein B, Graichen F, et al. Loading of the knee joint during activities of daily living measured in vivo in five subjects. Journal of Biomechanics. 2010;43(11):2164-2173.",
+      "references": [
+        {
+          "citation": "Kutzner I et al. (2010), Loading of the knee joint during activities of daily living measured in vivo in five subjects.",
+          "doi": "10.1016/j.jbiomech.2010.03.046",
+          "role": "source of the eight cohort-mean activity multipliers"
+        }
+      ],
+      "units": {"body_mass": "kg", "activity_multiplier": "body weights", "loading_scale": "dimensionless", "contact_force": "N"},
+      "inputs": ["activity", "body_mass_kg", "loading_scale"],
+      "outputs": ["contact_force_n"],
+      "assumptions": ["five-subject instrumented total-knee-replacement cohort means are used as transparent scenarios"],
+      "validity_domain": ["not universal native-knee norms", "not individual or patient-specific loads", "dispersion and medial-lateral distribution are not encoded"],
+      "validation_anchor": "exact table-value parity and force scaling",
+      "evidence_level": "human in-vivo instrumented-implant cohort anchor",
+      "implementation_status": "implemented empirical scenario catalogue",
+      "implementation_maturity": "empirical_scenario"
+    },
+    {
+      "model_id": "reduced_tissue_load_sharing",
+      "name": "Reduced-order mean tissue load sharing",
+      "code_locations": ["kneemechbridge.multiscale.MultiscaleKneeModel.simulate"],
+      "paper_section": "Figure 2 transmission framework and Section 3.1",
+      "paper_equation": "p_mean = F/A; fluid fraction = phi_f exp(-t/t_c); solid strain = solid stress/H_A",
+      "reference_numbers": ["repository synthesis", "Mow et al. (1980) framework"],
+      "original_reference": "Repository-level reduction combining force/area pressure with a first-order biphasic load-sharing ansatz; it is not a published exact solution.",
+      "references": [
+        {
+          "citation": "Mow VC et al. (1980), Biphasic Creep and Stress Relaxation of Articular Cartilage in Compression: Theory and Experiments.",
+          "doi": "10.1115/1.3138202",
+          "role": "biphasic conceptual foundation, not validation of the repository reduction"
+        }
+      ],
+      "units": {"contact_force": "N", "effective_area": "mm^2", "pressures_and_stress": "MPa", "apparent_strain": "dimensionless", "Darcy_flux": "m/s"},
+      "inputs": ["contact_force_n", "contact_area_mm2", "cartilage_thickness_mm", "elapsed_loading_s", "MechanicalParameters"],
+      "outputs": ["mean_contact_pressure_mpa", "fluid_support_fraction", "fluid_pressure_mpa", "solid_stress_mpa", "apparent_solid_strain", "darcy_flux_m_s"],
+      "assumptions": ["uniform user-specified effective contact area", "single characteristic consolidation time", "linear aggregate-modulus strain estimate"],
+      "validity_domain": ["not a local finite-element field", "strain above 0.2 triggers a small-strain warning", "geometry and boundary-condition uncertainty omitted"],
+      "validation_anchor": "pressure partition, scaling, monotonicity, and software benchmark regression",
+      "evidence_level": "computational reduced-order synthesis with scale-specific empirical context",
+      "implementation_status": "implemented reduced pipeline",
+      "implementation_maturity": "reduced_order"
+    },
+    {
+      "model_id": "heuristic_membrane_transfer",
+      "name": "Heuristic tissue-stress to membrane-tension transfer",
+      "code_locations": ["kneemechbridge.multiscale.MultiscaleKneeModel.simulate", "kneemechbridge.multiscale.MembraneTransferConfig"],
+      "paper_section": "Figure 2 cell-transfer boundary",
+      "paper_equation": "gamma approximately coupling times solid stress times cell radius",
+      "reference_numbers": ["repository sensitivity hypothesis"],
+      "original_reference": "No primary source is claimed: this dimensional mapping is a repository heuristic and is disabled by default.",
+      "references": [],
+      "units": {"solid_stress": "MPa", "cell_radius": "um", "coupling": "dimensionless", "membrane_tension": "mN/m"},
+      "inputs": ["solid_stress_mpa", "cell_radius_um", "coupling_fraction"],
+      "outputs": ["membrane_tension_mn_m"],
+      "assumptions": ["one scalar coupling maps mean tissue stress to cell membrane tension"],
+      "validity_domain": ["uncalibrated sensitivity exercises only", "not a human chondron transfer law"],
+      "validation_anchor": "dimensional consistency and bounded downstream logistic output only",
+      "evidence_level": "repository heuristic",
+      "implementation_status": "implemented but opt-in and explicitly warned",
+      "implementation_maturity": "heuristic"
+    },
+    {
+      "model_id": "matrix_turnover_boundary",
+      "name": "Mechanosensor-to-matrix-turnover boundary",
+      "code_locations": ["kneemechbridge.multiscale.BiologicalTurnoverSignal"],
+      "paper_section": "Figure 2 turnover boundary",
+      "paper_equation": null,
+      "reference_numbers": ["not applicable"],
+      "original_reference": "No equation is implemented because no calibrated mechanosensor-to-turnover relation is supplied by the review.",
+      "references": [],
+      "units": {"turnover_signal": "undefined normalized quantity"},
+      "inputs": ["mechanosensor response and biological context"],
+      "outputs": ["net_matrix_turnover"],
+      "assumptions": ["missing evidence is represented explicitly rather than replaced by a speculative mechanism"],
+      "validity_domain": ["always unavailable in the current executable pipeline"],
+      "validation_anchor": "runtime NOT_EVALUATED gate",
+      "evidence_level": "not evaluated",
+      "implementation_status": "typed boundary with unavailable output",
+      "implementation_maturity": "withheld"
+    },
+    {
+      "model_id": "oa_feedback_hypothesis",
+      "name": "Phenomenological OA feedback hypothesis",
+      "code_locations": ["kneemechbridge.oa_feedback.simulate_oa_feedback"],
+      "paper_section": "Figure 3 conceptual feedback",
+      "paper_equation": null,
+      "reference_numbers": ["repository synthesis"],
+      "original_reference": "Repository-level hypothesis inspired by the review's conceptual feedback figure; it is not a published or clinically fitted progression equation.",
+      "references": [],
+      "units": {"time": "years", "rates": "1/year", "states_and_exposure": "normalized dimensionless quantities"},
+      "inputs": ["years", "baseline_mechanical_exposure", "systemic_modifier", "OAFeedbackParameters", "OAFeedbackInitialState"],
+      "outputs": ["cartilage_degradation", "inflammation", "subchondral_bone_adaptation", "pain_activity_adaptation", "cartilage_property_fraction"],
+      "assumptions": ["bounded saturating source and proportional sink dynamics", "normalized states are not biomarkers"],
+      "validity_domain": ["hypothesis generation only", "not calibrated to longitudinal clinical data", "not coupled to matrix turnover or patient observations"],
+      "validation_anchor": "forward-invariant numerical bounds and qualitative sensitivity tests only",
+      "evidence_level": "phenomenological repository synthesis",
+      "implementation_status": "implemented as a separate explicitly warned hypothesis model",
+      "implementation_maturity": "heuristic"
+    },
+    {
+      "model_id": "uncertainty_propagation",
+      "name": "Seeded scenario uncertainty propagation",
+      "code_locations": ["kneemechbridge.uncertainty.monte_carlo", "kneemechbridge.uncertainty.summarize", "kneemechbridge.uncertainty.sensitivity_summary"],
+      "paper_section": "Section 6 uncertainty discussion",
+      "paper_equation": null,
+      "reference_numbers": ["repository implementation"],
+      "original_reference": "Repository Monte Carlo implementation over review-derived ranges and explicit scenario distributions; the distributions are not fitted priors.",
+      "references": [],
+      "units": {"intervals": "same units as each output", "rank_sensitivity": "dimensionless"},
+      "inputs": ["SimulationConfig", "sample_count", "seed", "uncalibrated distribution assumptions"],
+      "outputs": ["monte_carlo_samples", "scenario_intervals", "spearman_sensitivity"],
+      "assumptions": ["sampled inputs are independent", "ranges are scenario assumptions rather than population priors"],
+      "validity_domain": ["central intervals are empirical scenario spread, not confidence or credible intervals", "structural uncertainty and correlations are omitted"],
+      "validation_anchor": "seed reproducibility, distribution bounds, and monotonic sensitivity tests",
+      "evidence_level": "computational uncertainty demonstration",
+      "implementation_status": "implemented with metadata",
+      "implementation_maturity": "demonstration"
+    },
+    {
+      "model_id": "extra_trees_surrogate",
+      "name": "ExtraTrees parent-model surrogate",
+      "code_locations": ["kneemechbridge.surrogate.train_surrogate", "kneemechbridge.surrogate.SurrogateBenchmark"],
+      "paper_section": "Section 6.4",
+      "paper_equation": null,
+      "reference_numbers": ["repository implementation"],
+      "original_reference": "Repository demonstration using scikit-learn ExtraTrees on synthetic reduced-order model outputs; no biological training cohort is used.",
+      "references": [],
+      "units": {"predictions": "units of selected parent-model target", "R2": "dimensionless", "MAE_and_RMSE": "target units"},
+      "inputs": ["synthetic Monte Carlo features", "target", "sample_count", "seed"],
+      "outputs": ["surrogate_prediction", "r2", "mae", "rmse", "out_of_distribution_mask"],
+      "assumptions": ["training and testing data are generated by one fixed parent-model scenario", "axis-aligned training bounds are only a simple OOD screen"],
+      "validity_domain": ["within sampled feature support", "high fidelity does not establish biological or clinical validity"],
+      "validation_anchor": "held-out synthetic parent-model metrics and OOD regression tests",
+      "evidence_level": "computational surrogate demonstration",
+      "implementation_status": "implemented with leakage guards and OOD warnings",
+      "implementation_maturity": "demonstration"
+    },
+    {
+      "model_id": "validation_ladder",
+      "name": "Output-specific validation ladder",
+      "code_locations": ["kneemechbridge.evidence.validation_ladder", "kneemechbridge.evidence.ValidationGate"],
+      "paper_section": "Figure 2 validation framework",
+      "paper_equation": null,
+      "reference_numbers": ["repository architecture"],
+      "original_reference": "Repository implementation of the review's scale-specific validation concept; it is metadata, not a predictive model.",
+      "references": [],
+      "units": {"status": "categorical"},
+      "inputs": ["cell_transfer_evaluated"],
+      "outputs": ["validation_gates", "validation_maturity"],
+      "assumptions": ["validation is output-specific and cannot be promoted across scales"],
+      "validity_domain": ["descriptive evidence classification only"],
+      "validation_anchor": "CSV/runtime parity and ordered unique-stage tests",
+      "evidence_level": "traceability metadata",
+      "implementation_status": "implemented for six independent stages",
+      "implementation_maturity": "demonstration"
+    },
+    {
+      "model_id": "digital_shadow_assimilation",
+      "name": "Scalar Gaussian digital-shadow assimilation",
+      "code_locations": ["kneemechbridge.digital_shadow.DigitalShadow"],
+      "paper_section": "Section 6.4",
+      "paper_equation": "static scalar independent-Gaussian precision update",
+      "reference_numbers": ["repository demonstration"],
+      "original_reference": "Repository scalar data-assimilation demonstration; it is intentionally capped at digital-shadow maturity and is not a coupled digital twin.",
+      "references": [],
+      "units": {"state_and_observation": "caller-consistent", "variance": "squared state units"},
+      "inputs": ["prior state", "observation", "observation uncertainty", "optional process variance"],
+      "outputs": ["assimilated_state", "posterior_uncertainty", "digital_maturity"],
+      "assumptions": ["identity observation model", "finite unbiased conditionally independent Gaussian observations"],
+      "validity_domain": ["one-way scalar updates", "no counterfactual predictor", "no prospective external validation or clinical utility"],
+      "validation_anchor": "analytic Gaussian posterior and maturity-transition tests",
+      "evidence_level": "computational data-assimilation demonstration",
+      "implementation_status": "implemented and capped at DIGITAL_SHADOW",
+      "implementation_maturity": "demonstration"
+    }
+  ]
+}

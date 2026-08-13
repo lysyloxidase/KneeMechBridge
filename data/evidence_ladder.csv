@@ -1,0 +1,7 @@
+stage,model_output,validation_anchor,typical_evidence_class
+whole_joint,Resultant joint/contact force,"Instrumented implant telemetry; force platforms; validated musculoskeletal model",human_clinical
+tissue,Contact area/pressure/stress/strain/fluid pressure,"Pressure sensors; imaging; cadaveric/ex vivo mechanics; specimen-specific material tests",human_tissue_ex_vivo
+chondron,PCM/cell deformation and local membrane/osmotic stimulus,"Microscopy; AFM; aspiration; nested cell/chondron experiments",human_tissue_ex_vivo
+cell,Calcium/mechanosensor/signalling response,"Perturbation experiments; calcium imaging; electrophysiology; genetics",in_vitro_or_animal
+turnover,Matrix synthesis/degradation/remodelling,"Biochemical assays; histology; compositional imaging",mixed_preclinical
+clinical_progression,Longitudinal structural/functional outcome,"Prospective external cohorts; clinical utility testing",human_clinical

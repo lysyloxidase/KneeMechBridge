@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kneemechbridge"
+version = "0.1.0"
+description = "Executable transmission-and-validation framework for multiscale knee mechanobiology"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  {name = "lysyloxidase"}
+]
+keywords = [
+  "knee", "mechanobiology", "osteoarthritis", "biomechanics",
+  "mechanotransduction", "reduced-order-modeling", "data-assimilation",
+  "uncertainty-quantification", "machine-learning"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Medical Science Apps."
+]
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scipy>=1.13",
+  "scikit-learn>=1.5",
+  "matplotlib>=3.9"
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.37"]
+
+[dependency-groups]
+dev = [
+  "build>=1.2",
+  "mypy>=1.15,<2",
+  "pandas-stubs>=2.2",
+  "pytest>=8",
+  "pytest-cov>=5",
+  "ruff>=0.6",
+  "scikit-learn-stubs>=0.0.3",
+  "scipy-stubs>=1.13",
+  "streamlit>=1.37"
+]
+
+[project.scripts]
+kneemechbridge = "kneemechbridge.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kneemechbridge = ["benchmark_cases.json", "model_registry.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["kneemechbridge"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
+
+[tool.mypy]
+# NumPy 2.5's bundled stubs use PEP 695 syntax. Ruff's py311 target and the
+# Python 3.11 CI job independently enforce the package's minimum runtime.
+python_version = "3.12"
+strict = true
+show_error_codes = true
+pretty = true
+warn_unreachable = true
+extra_checks = true
+files = ["src/kneemechbridge"]

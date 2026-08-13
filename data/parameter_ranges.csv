@@ -1,0 +1,11 @@
+material,parameter,min_value,max_value,unit,typical_use,major_sources_of_variability,source_status,source_ids
+cartilage,aggregate_equilibrium_modulus,0.1,2.0,MPa,"Consolidation and equilibrium compression","Depth; site; age; OA grade; confinement; fit model",pending_manuscript_bibliography,""
+cartilage,hydraulic_permeability,0.1e-15,10e-15,m4/(N*s),"Fluid pressure; relaxation; transport","Strain; fixed charge; temperature; specimen thickness; inverse-fit method",pending_manuscript_bibliography,""
+cartilage,fluid_volume_fraction,0.65,0.85,fraction,"Mixture mass balance and pressurisation","Depth; disease; hydration; measurement method",pending_manuscript_bibliography,""
+cartilage,tensile_modulus,5,25,MPa,"Fibril reinforcement and tensile damage","Surface orientation; depth; strain rate; collagen integrity",pending_manuscript_bibliography,""
+meniscus,circumferential_tensile_modulus,100,300,MPa,"Hoop-stress transmission and extrusion","Region; fibre direction; degeneration; testing rate",pending_manuscript_bibliography,""
+ligament,linear_region_tangent_modulus,100,300,MPa,"Restraint; laxity; fibre recruitment","Ligament; bundle; age; preconditioning; strain rate; reference length",pending_manuscript_bibliography,""
+trabecular_bone,apparent_youngs_modulus,0.05,2.0,GPa,"Osteochondral support and remodelling","Density; anisotropy; site; imaging-to-property mapping",pending_manuscript_bibliography,""
+chondrocyte,youngs_modulus,0.3,1.0,kPa,"Cell deformation and membrane strain","Isolation; zone; osmolality; probe geometry; viscoelastic fit",pending_manuscript_bibliography,""
+pericellular_matrix,youngs_modulus,20,70,kPa,"Mechanical filtering within the chondron","Species; disease; zone; aspiration/indentation model",pending_manuscript_bibliography,""
+synovial_fluid,apparent_viscosity,0.01,1.0,Pa*s,"Fluid-film and mixed lubrication","Shear rate; HA molecular weight; inflammation; temperature",pending_manuscript_bibliography,""

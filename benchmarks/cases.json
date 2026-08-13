@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "scientific_context": "Software benchmark scenarios driven by representative cohort-mean peak instrumented total-knee-replacement (TKR) loads in five subjects from Kutzner et al. (2010), DOI 10.1016/j.jbiomech.2010.03.046. These values are not universal native-knee norms, subject-specific inputs, or clinical validation targets.",
+  "common_config": {
+    "body_mass_kg": 75.0,
+    "loading_scale": 1.0,
+    "contact_area_mm2": 1200.0,
+    "cartilage_thickness_mm": 2.2,
+    "elapsed_loading_s": 1.0,
+    "mechanical_parameters": {
+      "cartilage_modulus_mpa": 1.05,
+      "cartilage_permeability_m4_ns": 5.05e-15,
+      "cartilage_fluid_fraction": 0.75,
+      "chondrocyte_modulus_kpa": 0.65,
+      "pcm_modulus_kpa": 45.0
+    },
+    "membrane_transfer": {
+      "cell_radius_um": 7.0,
+      "coupling_fraction": 0.001,
+      "piezo_gamma50_mn_m": 4.0,
+      "piezo_slope_mn_m": 1.0,
+      "trpv4_gamma50_mn_m": 2.5,
+      "trpv4_slope_mn_m": 1.2
+    }
+  },
+  "uncertainty": {
+    "sample_count": 512,
+    "seed": 20260811,
+    "area_cv": 0.15,
+    "loading_scale_cv": 0.10,
+    "thickness_cv": 0.10,
+    "sampling_note": "All cases reuse the same seeded independent draws (common random numbers). Distributions are uncalibrated scenario assumptions, not population priors."
+  },
+  "cases": [
+    {
+      "id": "two_leg_stance",
+      "label": "Two-leg standing",
+      "allow_heuristic_cell_transfer": false,
+      "cell_transfer_note": "Withheld: no validated tissue-to-cell transfer is enabled."
+    },
+    {
+      "id": "level_walking",
+      "label": "Level walking",
+      "allow_heuristic_cell_transfer": false,
+      "cell_transfer_note": "Withheld: no validated tissue-to-cell transfer is enabled."
+    },
+    {
+      "id": "stair_ascent",
+      "label": "Stair ascent",
+      "allow_heuristic_cell_transfer": false,
+      "cell_transfer_note": "Withheld: no validated tissue-to-cell transfer is enabled."
+    },
+    {
+      "id": "stair_descent",
+      "label": "Stair descent",
+      "allow_heuristic_cell_transfer": false,
+      "cell_transfer_note": "Withheld: no validated tissue-to-cell transfer is enabled."
+    },
+    {
+      "id": "deep_knee_bend",
+      "label": "Deep knee bend (explicit heuristic sensitivity variant)",
+      "allow_heuristic_cell_transfer": true,
+      "cell_transfer_note": "Enabled only as an explicitly heuristic, uncalibrated sensitivity variant; cell and sensor outputs are illustrative and do not imply validation."
+    }
+  ]
+}

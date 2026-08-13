@@ -1,0 +1,9 @@
+# Keep source, metadata, and reference text deterministic across platforms.
+* text=auto eol=lf
+
+# Treat future publication and archive assets as binary if they are added deliberately.
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.png binary

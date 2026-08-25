@@ -28,14 +28,18 @@ def test_version_has_one_authoritative_release_value(capsys):
     assert capsys.readouterr().out.strip() == f"kneemechbridge {project_version}"
 
 
-def test_release_metadata_is_software_focused_and_has_no_placeholder_publication():
+def test_release_metadata_is_software_focused_and_has_verified_publication():
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
 
     assert "type: software" in cff
-    assert "preferred-citation:" not in cff
-    assert "doi:" not in cff.lower()
+    assert "preferred-citation:" in cff
+    assert 'doi: "10.3390/ijms27167462"' in cff
+    assert 'date-published: "2026-08-20"' in cff
+    assert 'repository-code: "https://github.com/lysyloxidase/KneeMechBridge"' in cff
+    assert re.search(r"^doi:", cff, re.MULTILINE) is None
     assert "date-released:" not in cff
-    assert "under review" in cff
+    assert "under review" not in cff
+    assert "no verified DOI" not in cff
 
 
 def test_release_metadata_separates_runtime_extras_from_development_tools():

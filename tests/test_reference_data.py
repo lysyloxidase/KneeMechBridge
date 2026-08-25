@@ -40,7 +40,7 @@ def test_validation_csv_and_runtime_have_same_ordered_scales():
 
 def test_active_parameter_ranges_match_reference_csv():
     frame = pd.read_csv(ROOT / "data" / "parameter_ranges.csv")
-    assert set(frame["source_status"]) == {"pending_manuscript_bibliography"}
+    assert set(frame["source_status"]) == {"pending_row_level_source_mapping"}
     assert frame["source_ids"].isna().all()
     mappings = {
         ("cartilage", "aggregate_equilibrium_modulus"): "cartilage_modulus_mpa",

@@ -2,7 +2,7 @@
 
 ## 1. What this repository is
 
-The associated manuscript is a critical narrative review, not a publication of one fully specified executable multiscale model. Its Appendix A presents schematic mathematical formulations whose full use requires boundary conditions, parameter definitions, numerical choices, and primary-source context.
+The associated [published article](https://doi.org/10.3390/ijms27167462) is a critical narrative review, not a report of one fully specified executable multiscale model. Its Appendix A presents schematic mathematical formulations whose full use requires boundary conditions, parameter definitions, numerical choices, and primary-source context.
 
 KneeMechBridge therefore operationalizes selected equations and the review's transmission-and-validation framework. It does not invent missing finite-element geometry, patient calibration, or human molecular transfer functions. An equation being implemented correctly does not establish that it is the right model for a particular specimen, patient, or clinical decision.
 

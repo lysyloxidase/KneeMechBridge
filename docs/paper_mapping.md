@@ -1,7 +1,10 @@
 # Paper-to-code mapping
 
-An associated manuscript is under review; its title, journal record, and
-publication DOI are not part of this repository's verified metadata.
+The associated critical review has been published as [*From Joint Loading to
+Osteoarthritis: A Multiscale Review of Knee Mechanobiology and Digital
+Modelling*](https://doi.org/10.3390/ijms27167462), *International Journal of
+Molecular Sciences* **27**(16), 7462 (2026). This mapping follows that version of
+record.
 
 The canonical, machine-readable record is the packaged
 [`model_registry.json`](../src/kneemechbridge/model_registry.json), exposed in Python
@@ -11,13 +14,13 @@ validation anchor, and a repository synthesis.
 
 This document distinguishes three categories:
 
-1. equations or representative values operationalized from the manuscript;
+1. equations or representative values operationalized from the published article;
 2. deliberately reduced numerical implementations whose validity domain remains narrower than the scientific phenomenon;
 3. repository-level architecture or hypothesis layers that are not equations published by the review.
 
 "Direct equation" below means that the algebraic relation is represented in code. It does not mean that boundary conditions, parameters, a complete model, or predictions have been validated.
 
-| Manuscript component | Repository implementation | Mapping status |
+| Published article component | Repository implementation | Mapping status |
 |---|---|---|
 | Sec. 2.2 inverse dynamics, `M(q) qddot + C(q,qdot) qdot + G(q) = tau` | `equations.generalized_loads` | Direct algebraic relation; caller supplies the coordinate-specific model |
 | Table 1 representative TKR activity loads | `activities.ACTIVITY_LOADS`, `data/activity_loads.csv` | Exact cohort-mean peaks from five instrumented TKR subjects in [Kutzner et al., DOI 10.1016/j.jbiomech.2010.03.046](https://doi.org/10.1016/j.jbiomech.2010.03.046); not native-knee norms |
@@ -74,7 +77,7 @@ The exact levels are:
 
 A twin requires repeated patient-state updating, data assimilation, counterfactual prediction, uncertainty estimation, and external validation. `DigitalShadow` performs only independent scalar Gaussian updates with optional process variance. It reports actual update history but has no counterfactual predictor, prospective external validation, demonstrated clinical utility, or regulatory monitoring, and therefore cannot classify itself above `DIGITAL_SHADOW`.
 
-## Important manuscript qualifications preserved in code
+## Important article qualifications preserved in code
 
 1. Representative TKR forces are not universal native-knee thresholds.
 2. Reproducing total force does not validate local cartilage stress, apparent strain, or cell stimulus.

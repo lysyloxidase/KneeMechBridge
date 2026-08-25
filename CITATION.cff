@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: >-
-  Please cite this software when using KneeMechBridge. An associated manuscript
-  is under review; no verified DOI is available, so a publication identifier is
-  intentionally omitted.
+  Please cite both the associated article and this software when using
+  KneeMechBridge.
 title: "KneeMechBridge: executable multiscale knee mechanobiology framework"
 type: software
 authors:
   - family-names: "lysyloxidase"
 version: 0.1.0
+repository-code: "https://github.com/lysyloxidase/KneeMechBridge"
 abstract: >-
   A reduced-order, traceable research framework for examining transfers from
   knee-joint loading to tissue mechanics, optional mechanosensor hypotheses,
@@ -19,3 +19,26 @@ keywords:
   - osteoarthritis
   - reproducible research
 license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Stańczak"
+      given-names: "Mikołaj"
+      orcid: "https://orcid.org/0009-0007-3931-0566"
+    - family-names: "Kacprzak"
+      given-names: "Bartłomiej"
+      orcid: "https://orcid.org/0009-0005-3006-5379"
+    - family-names: "Hagner-Derengowska"
+      given-names: "Magdalena"
+  title: >-
+    From Joint Loading to Osteoarthritis: A Multiscale Review of Knee
+    Mechanobiology and Digital Modelling
+  journal: "International Journal of Molecular Sciences"
+  year: 2026
+  month: 8
+  date-published: "2026-08-20"
+  volume: 27
+  issue: 16
+  start: 7462
+  doi: "10.3390/ijms27167462"
+  url: "https://doi.org/10.3390/ijms27167462"

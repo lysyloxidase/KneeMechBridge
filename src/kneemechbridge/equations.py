@@ -1,4 +1,4 @@
-"""Mathematical relations operationalized from the manuscript.
+"""Mathematical relations operationalized from the published review article.
 
 The review states that Appendix-A formulations are schematic and require boundary
 conditions, parameter definitions and numerical details from primary sources for

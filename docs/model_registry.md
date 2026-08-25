@@ -57,13 +57,16 @@ maps exactly to Gasser-Ogden-Holzapfel (2006), DOI
 
 ## Citation-file status
 
-`CITATION.cff` now cites the software only. The manuscript title, target journal,
-year, and DOI were not independently verifiable as a published record, so the
-unverified preferred article citation and release date were removed. They should
-be restored only from an accepted publication and an actual tagged/archive release.
+`CITATION.cff` describes the software at its root and now includes the published
+review as its verified preferred citation: Stańczak, Kacprzak and
+Hagner-Derengowska (2026), *International Journal of Molecular Sciences* 27(16),
+7462, [DOI 10.3390/ijms27167462](https://doi.org/10.3390/ijms27167462). The
+article's publication date is separate from the software's release date; no
+top-level `date-released` is asserted without an actual tagged/archive release.
 
-The manuscript bibliography was not present in this repository. Consequently,
-the registry uses stable author-year identifiers and manuscript section labels,
-not guessed numeric reference numbers. Parameter-range rows are author-curated
-scenario bounds; row-level primary citations remain pending that bibliography and
-the values must not be presented as source-verified population ranges.
+The published article's bibliography is available through the version of record,
+but it has not been imported wholesale into this repository. The registry therefore
+uses stable author-year identifiers and published section labels rather than
+duplicating numeric reference numbers. Parameter-range rows remain author-curated
+scenario bounds; their row-level primary citations still require a separate audit,
+and the values must not be presented as source-verified population ranges.

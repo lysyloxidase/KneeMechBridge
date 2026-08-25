@@ -33,7 +33,7 @@
       "code_locations": ["kneemechbridge.equations.newton_euler_force", "kneemechbridge.equations.newton_euler_moment"],
       "paper_section": "Appendix A2",
       "paper_equation": "sum(F) = m a_cm; sum(M_cm) = I alpha + omega cross (I omega)",
-      "reference_numbers": ["manuscript Appendix A2"],
+      "reference_numbers": ["published article Appendix A2"],
       "original_reference": "Classical Newton-Euler mechanics; the registry does not assert one modern DOI as its origin.",
       "references": [],
       "units": {"mass": "kg", "acceleration": "m/s^2", "inertia": "kg m^2", "force": "N", "moment": "N m"},
@@ -52,7 +52,7 @@
       "code_locations": ["kneemechbridge.equations.generalized_loads"],
       "paper_section": "Section 2.2 and Appendix A3",
       "paper_equation": "tau = M(q) qddot + C(q,qdot) qdot + G(q)",
-      "reference_numbers": ["manuscript Appendix A3"],
+      "reference_numbers": ["published article Appendix A3"],
       "original_reference": "Classical Lagrangian mechanics; the executable relation follows the schematic equation in the associated review.",
       "references": [],
       "units": {"M": "coordinate dependent", "qdot": "coordinate/s", "qddot": "coordinate/s^2", "tau": "generalized load"},
@@ -71,7 +71,7 @@
       "code_locations": ["kneemechbridge.equations.static_muscle_optimization"],
       "paper_section": "Appendix A4",
       "paper_equation": "min sum(a_i^p), subject to sum(r_i Fmax_i a_i) = M_net and 0 <= a_i <= 1",
-      "reference_numbers": ["manuscript Appendix A4"],
+      "reference_numbers": ["published article Appendix A4"],
       "original_reference": "Crowninshield RD, Brand RA. A physiologically based criterion of muscle force prediction in locomotion. Journal of Biomechanics. 1981;14(11):793-801. The repository uses a simplified activation-form adaptation.",
       "references": [
         {
@@ -96,7 +96,7 @@
       "code_locations": ["kneemechbridge.equations.hill_muscle_force"],
       "paper_section": "Appendix A5",
       "paper_equation": "F = Fmax (a f_l f_v + f_passive) cos(alpha)",
-      "reference_numbers": ["manuscript Appendix A5"],
+      "reference_numbers": ["published article Appendix A5"],
       "original_reference": "Hill AV. The heat of shortening and the dynamic constants of muscle. Proceedings of the Royal Society B. 1938;126:136-195.",
       "references": [
         {
@@ -206,7 +206,7 @@
       "code_locations": ["kneemechbridge.equations.qlv_stress"],
       "paper_section": "Appendix A8",
       "paper_equation": "sigma(t) = integral_0^t g(t-s) (d sigma_e / d epsilon) epsilon_dot(s) ds",
-      "reference_numbers": ["Fung (1972)", "manuscript Appendix A8"],
+      "reference_numbers": ["Fung (1972)", "published article Appendix A8"],
       "original_reference": "Fung YC. Stress-Strain-History Relations of Soft Tissues in Simple Elongation. In: Biomechanics: Its Foundations and Objectives. 1972:181-208.",
       "references": [
         {
@@ -261,7 +261,7 @@
       "code_locations": ["kneemechbridge.equations.bone_density_rate"],
       "paper_section": "Appendix A10",
       "paper_equation": "d rho/dt = B(U/rho - k) outside a lazy zone; U = sigma:epsilon/2",
-      "reference_numbers": ["manuscript Appendix A10"],
+      "reference_numbers": ["published article Appendix A10"],
       "original_reference": "The repository equation is a schematic synthesis of strain-energy-density mechanostat concepts; it is not a verbatim calibrated law from one paper.",
       "references": [
         {
@@ -321,7 +321,7 @@
       "code_locations": ["kneemechbridge.equations.standard_linear_solid_relaxation"],
       "paper_section": "Appendix A12",
       "paper_equation": "G(t) = G_inf + (G_0 - G_inf) exp(-t/tau)",
-      "reference_numbers": ["manuscript Appendix A12"],
+      "reference_numbers": ["published article Appendix A12"],
       "original_reference": "Classical Zener/Poynting-Thomson standard-linear-solid rheology; the exponential is a generic relation rather than a tissue-specific calibration.",
       "references": [
         {
@@ -431,7 +431,7 @@
       "code_locations": ["kneemechbridge.activities.ACTIVITY_LOADS", "data/activity_loads.csv"],
       "paper_section": "Table 1",
       "paper_equation": "F = body mass times g times cohort mean peak body-weight multiplier times scenario loading scale",
-      "reference_numbers": ["Kutzner et al. (2010)", "manuscript Table 1"],
+      "reference_numbers": ["Kutzner et al. (2010)", "published article Table 1"],
       "original_reference": "Kutzner I, Heinlein B, Graichen F, et al. Loading of the knee joint during activities of daily living measured in vivo in five subjects. Journal of Biomechanics. 2010;43(11):2164-2173.",
       "references": [
         {

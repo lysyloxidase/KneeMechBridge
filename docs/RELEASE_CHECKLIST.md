@@ -1,6 +1,6 @@
 # Release checklist
 
-Use this checklist for a tagged software release. It does not authorize manuscript,
+Use this checklist for a tagged software release. It does not authorize article,
 journal, or archive metadata that has not been verified.
 
 ## 1. Prepare and review
@@ -12,7 +12,7 @@ journal, or archive metadata that has not been verified.
 - [ ] Audit every changed citation and DOI against a primary or authoritative source.
 - [ ] Search for secrets, credentials, identifiable data, absolute local paths, and
       temporary files.
-- [ ] Confirm no copied journal/manuscript figures, BioRender assets, or externally
+- [ ] Confirm no copied journal/article figures, BioRender assets, or externally
       licensed data have entered the repository without written redistribution terms.
 - [ ] Confirm `outputs/`, environments, caches, build products, and `*.egg-info` are
       absent from the release commit. Keep canonical benchmark references under
@@ -50,7 +50,7 @@ uv build
 
 - [ ] Inspect both archives. They must include package code, `model_registry.json`, and
       packaged benchmark definitions, and exclude environments, tests caches, build
-      junk, local paths, manuscript source, and generated `outputs/`.
+      junk, local paths, article source files, and generated `outputs/`.
 - [ ] Install the wheel in a fresh temporary environment and run the import, version,
       `models`, and `benchmark` smoke commands.
 - [ ] Follow the clean-clone procedure in the README and verify the flagship example,
@@ -75,7 +75,7 @@ uv build
 - [ ] Verify the public repository URL, installation instructions, and citation display.
 - [ ] If desired, archive the public tagged release with Zenodo and add its real software
       DOI only after the archive exists. Never reserve or invent a DOI in release text.
-- [ ] Add the manuscript DOI and final bibliographic metadata only after publication can
-      be verified through the publisher or DOI registration record.
-- [ ] Verify the repository URL in the manuscript at proof/revision stage; do not claim
-      that a non-public or placeholder URL has been archived.
+- [ ] Add an associated article's DOI and final bibliographic metadata only after
+      publication can be verified through the publisher or DOI registration record.
+- [ ] Verify any repository URL cited by the associated article or a correction; do not
+      claim that a non-public or placeholder URL has been archived.

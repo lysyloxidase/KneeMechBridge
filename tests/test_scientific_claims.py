@@ -13,12 +13,19 @@ def test_readme_contains_required_reduced_order_nonclaim():
     assert "Research software. Not for clinical diagnosis or treatment decisions." in readme
 
 
-def test_unverified_manuscript_is_not_a_preferred_published_citation():
+def test_published_review_is_the_verified_preferred_citation():
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert "preferred-citation:" not in citation
+    assert "preferred-citation:" in citation
+    assert (
+        "From Joint Loading to Osteoarthritis: A Multiscale Review of Knee\n"
+        "    Mechanobiology and Digital Modelling"
+    ) in citation
+    assert 'journal: "International Journal of Molecular Sciences"' in citation
+    assert 'doi: "10.3390/ijms27167462"' in citation
+    assert 'date-published: "2026-08-20"' in citation
     assert "date-released:" not in citation
-    assert "under review" in citation
-    assert "no verified DOI" in citation
+    assert "under review" not in citation
+    assert "no verified DOI" not in citation
 
 
 def test_package_keywords_do_not_claim_fe_or_digital_twin_capabilities():

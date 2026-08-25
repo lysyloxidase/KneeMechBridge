@@ -32,23 +32,24 @@ When adding data:
 4. do not infer redistribution permission from public accessibility or a DOI; and
 5. never commit identifiable participant data.
 
-## Manuscript and source literature
+## Published article and source literature
 
-The associated manuscript is related scholarly work and is not part of the MIT-licensed
-software merely because the repository accompanies it. Its text, tables, supplementary
-material, and published figures remain subject to the authors', journal's, or asset
-provider's applicable terms. The same is true of cited source literature. Citation and
-paraphrase do not grant permission to copy a publication asset.
+The [associated review article](https://doi.org/10.3390/ijms27167462) is related
+scholarly work and is not part of the MIT-licensed software merely because this
+repository accompanies it. The version of record is open access under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reuse of its text,
+tables, supplementary material, or figures must follow that license's attribution
+requirements. Cited source literature and third-party assets retain their own terms.
 
 Do not add publisher PDFs, screenshots, copied journal figures, BioRender components,
-or manuscript artwork unless the relevant license explicitly permits repository
+or article artwork unless the relevant license explicitly permits repository
 redistribution and its required attribution is documented here. Link to the lawful
 source instead.
 
 ## Generated figures and run outputs
 
 The figure generator draws plots, text, and schematic geometry from repository code and
-data; the current generator does not embed manuscript images, BioRender assets, or
+data; the current generator does not embed article images, BioRender assets, or
 copied publication figures. Its source is MIT-licensed. Project-authored figures created
 solely by that generator may be reused under MIT with the software notice and citation,
 but MIT does not override restrictions on any third-party data a user later supplies.
@@ -61,6 +62,6 @@ run-specific. The durable exceptions are the compact benchmark inputs and canoni
 numerical regression references under `benchmarks/`; these are reviewed as source-like
 scientific artifacts.
 
-Before manuscript submission or figure deposit, regenerate outputs from the release
-tag, inspect every panel and caption, record the software version and seed, and apply
-the publisher's figure-license terms separately from this repository policy.
+Before any figure deposit or reuse, regenerate outputs from the release tag, inspect
+every panel and caption, record the software version and seed, and apply the relevant
+figure-license terms separately from this repository policy.

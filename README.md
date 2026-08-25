@@ -1,10 +1,12 @@
 # KneeMechBridge
 
 KneeMechBridge is a traceable reduced-order research framework and executable
-computational companion to an associated scientific review by:
+computational companion to the published scientific review:
 
-> lysyloxidase<br>
-> associated manuscript under review
+> Mikołaj Stańczak, Bartłomiej Kacprzak, and Magdalena Hagner-Derengowska,<br>
+> [*From Joint Loading to Osteoarthritis: A Multiscale Review of Knee
+> Mechanobiology and Digital Modelling*](https://doi.org/10.3390/ijms27167462),<br>
+> *International Journal of Molecular Sciences* **27**(16), 7462 (2026).
 
 It makes the review's cross-scale assumptions inspectable and testable. It does
 not turn an incomplete evidence chain into a patient forecast.
@@ -391,7 +393,7 @@ app/dashboard.py                 Streamlit research dashboard
 benchmarks/                      five versioned scientific regression cases
 data/                            activity, evidence and parameter reference tables
 docs/scientific_scope.md         assumptions, units and validity domains
-docs/paper_mapping.md            manuscript-to-code traceability
+docs/paper_mapping.md            published-article-to-code traceability
 docs/model_registry.md           human-readable provenance summary
 examples/reproduce_multiscale_case.py  flagship reproducible experiment
 scripts/figures/                 deterministic publication-figure generator
@@ -428,8 +430,13 @@ The project does not:
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) to cite the software. It remains software-focused
-while the associated manuscript is under review and intentionally does not prefer
-an unpublished article record. The code is MIT licensed; literature, source data,
-the manuscript, and generated figures remain subject to their respective rights
-and provenance terms.
+Use [CITATION.cff](CITATION.cff) to cite the software and its associated article:
+
+> Stańczak, M.; Kacprzak, B.; Hagner-Derengowska, M. From Joint Loading to
+> Osteoarthritis: A Multiscale Review of Knee Mechanobiology and Digital
+> Modelling. *Int. J. Mol. Sci.* **2026**, *27*, 7462.
+> [https://doi.org/10.3390/ijms27167462](https://doi.org/10.3390/ijms27167462)
+
+The code is MIT licensed. The article is open access under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); source data and any
+third-party material remain subject to their respective rights and provenance terms.
